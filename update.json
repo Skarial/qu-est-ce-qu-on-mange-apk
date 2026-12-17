@@ -1,4 +1,8 @@
 {
   "packageName": "fr.skarial.quemange",
-  "versionCode": 0
+  "versionCode": 2,
+  "versionName": "0.1.0",
+  "apk": "qu-est-ce-qu-on-mange-0.1.0.apk",
+  "sha256": "5b61d36fc3130a841b55504478152207e8af7f24e15d47b8753105858235e7ae",
+  "bytes": 644625
 }
