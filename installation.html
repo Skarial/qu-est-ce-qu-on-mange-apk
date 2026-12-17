@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer Qu’est-ce qu’on mange ?</title>
+<style>
+:root{color-scheme:light dark}body{font:1rem/1.6 system-ui,sans-serif;max-width:39rem;margin:10vh auto;padding:0 1.25rem}
+a{display:inline-block;background:#245746;color:white;border-radius:.75rem;padding:.65rem 1rem;margin:.5rem 0;text-decoration:none}
+[hidden]{display:none!important}
+</style></head>
+<body><main><h1>Qu’est-ce qu’on mange ?</h1>
+<p>Des repas simples et gourmands pour une personne, avec ou sans Air Fryer. Les recettes restent disponibles hors connexion.</p>
+<p id="status" role="status">Recherche de la dernière version Android…</p>
+<a id="download" hidden download>Télécharger l’APK signé</a>
+<p>Ouvre le fichier téléchargé et suis la confirmation d’Android. Si tu as déjà l’application, installe la mise à jour par-dessus, sans la désinstaller.</p>
+<noscript>Active JavaScript pour obtenir le lien de téléchargement de la dernière version.</noscript>
+</main><script>
+(async () => {
+  const status = document.getElementById("status");
+  const button = document.getElementById("download");
+  try {
+    const response = await fetch("./update.json", {cache:"no-store", credentials:"omit", redirect:"error"});
+    if (!response.ok) throw Error();
+    const m = await response.json();
+    if (m.packageName !== "fr.skarial.quemange" || !/^\d+\.\d+\.\d+$/.test(m.versionName)
+        || m.apk !== "qu-est-ce-qu-on-mange-" + m.versionName + ".apk") throw Error();
+    button.href = new URL(m.apk, location.href);
+    button.hidden = false;
+    status.textContent = "Version " + m.versionName + " pour Android.";
+  } catch {
+    status.textContent = "Téléchargement momentanément indisponible. Réessaie dans un instant.";
+  }
+})();
+</script></body></html>
